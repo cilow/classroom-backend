@@ -1,17 +1,14 @@
 import express, { Request, Response } from "express";
 
 const app = express();
-const PORT = 800;
+const PORT = 8000;
 
-// Middleware to parse JSON bodies
 app.use(express.json());
 
-// Root GET route
 app.get("/", (req: Request, res: Response) => {
-  res.json({ message: "Hello from Classroom Backend!" });
+  res.json({ message: "Hello World!" });
 });
 
-// Start the server
 app.listen(PORT, () => {
-  console.log(`Server is running at http://localhost:${PORT}`);
+  console.log(`Server is running on port http://localhost:${PORT}`);
 });
