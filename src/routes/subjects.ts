@@ -12,7 +12,7 @@ router.get("/", async (req, res) => {
 
     // Parse pagination safely
     const page = Math.max(1, Number(req.query.page ?? 1));
-    const limit = Math.max(1, Number(req.query.limit ?? 10));
+    const limit = Math.min(100, Math.max(1, Number(req.query.limit ?? 10)));
     const offset = (page - 1) * limit;
 
     const filterConditions = [];
@@ -66,7 +66,7 @@ router.get("/", async (req, res) => {
       },
     });
   } catch (error) {
-    console.log(error);
+    console.error("Error in subjects route:", error);
     res.status(500).json({ message: "Internal server error" });
   }
 });

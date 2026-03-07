@@ -1,3 +1,4 @@
+import "dotenv/config";
 import express, { Request, Response } from "express";
 import subjectsRoutes from "./routes/subjects";
 import cors from "cors";
