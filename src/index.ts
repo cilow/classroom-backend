@@ -6,9 +6,15 @@ import cors from "cors";
 const app = express();
 const PORT = 8000;
 
+const frontendUrl = process.env.FRONTEND_URL;
+if (!frontendUrl) {
+  console.error("FRONTEND_URL environment variable is not set. Exiting...");
+  process.exit(1);
+}
+
 app.use(
   cors({
-    origin: process.env.FRONTEND_URL,
+    origin: frontendUrl,
     methods: ["GET", "POST", "PUT", "DELETE"],
     credentials: true,
   }),
